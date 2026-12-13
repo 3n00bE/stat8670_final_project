@@ -193,22 +193,24 @@ In the reported main experiment, all 75 runs reached the common MSE target. MB32
 
 Numerical results can be reproduced using the same software environment, settings, and seeds. Elapsed computing time and speedup may vary with hardware and system conditions.
 
-## Build and check
+## Build and package verification
 
-From the parent directory of the extracted `gdexp` source folder, install the suggested dependencies in R:
+Run the following commands in the Terminal from the parent directory of the gdexp source folder:
 
-```r
-install.packages(c("numDeriv", "knitr", "rmarkdown"))
-```
-
-Ensure that R is available on the terminal PATH and that Pandoc and any required build tools are installed. Then run the following in a terminal:
-
-```sh
+```bash
 R CMD build gdexp
-R CMD check gdexp_0.1.0.tar.gz
+R CMD check --no-manual gdexp_0.1.0.tar.gz
 ```
 
-Review `gdexp.Rcheck/00check.log` for errors, warnings, and notes. These commands describe how to build and check the package; they do not constitute a claim that a complete R CMD check has passed.
+The package was successfully checked using R 4.5.2 on Windows 10.
+
+| Check result | Status |
+|---|---:|
+| Errors | 0 |
+| Warnings | 0 |
+| Notes | 0 |
+
+All seven automated test groups passed. The package examples and vignette checks also passed. PDF reference manual generation was excluded using the --no-manual option.
 
 ## Limitations and future work
 
