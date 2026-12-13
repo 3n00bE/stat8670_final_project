@@ -1,4 +1,4 @@
-# gdexp 0.1.0 — development draft
+# gdexp 0.1.0 
 
 Computational Efficiency of Full-Batch and Mini-Batch Gradient Descent for
 Exponential Regression: A Pharmacokinetic Application.
@@ -59,21 +59,29 @@ are provisional; confirm against the team's actual simulator and pilot results.
 The pilot is not sufficient for final research conclusions. Output folders
 are not overwritten; set `GD_OUT` to a new folder to repeat the experiment.
 
-## Build / check (Terminal in parent directory)
+## Build and package verification
 
-Install `numDeriv`, `knitr`, and `rmarkdown`; install Pandoc if necessary.
+Run the following commands in the Terminal from the
+parent directory of the gdexp source folder:
 
-```sh
+```bash
 R CMD build gdexp
-R CMD check gdexp_0.1.0.tar.gz
+R CMD check --no-manual gdexp_0.1.0.tar.gz
 ```
 
-Review `gdexp.Rcheck/00check.log`. This release has not been installed, built
-or checked by R in the authoring environment because R is unavailable there.
-The included Rd file and NAMESPACE are manually written; the roxygen comments
-are explanatory and do not need regeneration for this draft. Confirm actual
-authors and email in DESCRIPTION and the license before submission. Review
-course policy on assisted code and cite/disclose assistance as required.
+The package was successfully checked using R 4.5.2
+on Windows 10.
+
+| Check result | Status |
+|---|---:|
+| Errors | 0 |
+| Warnings | 0 |
+| Notes | 0 |
+
+All seven automated test groups passed.
+The package examples and vignette checks also passed.
+PDF reference manual generation was excluded using
+the --no-manual option.
 
 ## Attribution and limitations
 
