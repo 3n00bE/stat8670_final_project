@@ -1,0 +1,38 @@
+---
+title: "Gradient descent for exponential regression"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Gradient descent for exponential regression}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+The model is $Y_i=C_0 e^{-kt_i}+\epsilon_i$, with $C_0,k>0$. Both methods minimize full training MSE using analytical derivatives on the current batch, fixed learning rate and positivity validation. The stopping criterion is a common reference MSE plus tolerance, not a proof of a global optimum.
+
+```{r}
+library(gdexp)
+t <- c(0, 1, 2, 3, 4, 6, 8, 12)
+y <- 10 * exp(-.3 * t) + c(.1, -.15, .08, -.12, .05, .12, -.07, .03)
+ref <- nls(y ~ C0 * exp(-k * t), start = list(C0 = 8, k = .2))
+stopifnot(isTRUE(ref$convInfo$isConv), all(coef(ref) > 0))
+mse_nls <- mean(residuals(ref)^2)
+full <- gd_exp(t, y, mse_nls, 8, .2, batch_size = length(t))
+set.seed(123)
+mini <- gd_exp(t, y, mse_nls, 8, .2, batch_size = 4)
+summary_row <- function(f) data.frame(method=f$method, C0=f$C0,k=f$k,
+    mse=f$mse,target=f$target_mse,seconds=f$fit_time,epochs=f$epochs,
+    updates=f$iterations,converged=f$converged)
+rbind(summary_row(full),summary_row(mini))
+```
+
+```{r, fig.width=6, fig.height=4}
+plot(seq_along(full$mse_history)-1,full$mse_history,type="l",col="blue",
+     xlim=c(0,max(1,full$epochs,mini$epochs)),
+     ylim=range(c(full$mse_history,mini$mse_history,mse_nls+.001)),
+     xlab="Completed epochs",ylab="Training MSE")
+lines(seq_along(mini$mse_history)-1,mini$mse_history,col="darkgreen")
+abline(h=mse_nls+.001,lty=2)
+legend("topright",c("Full","Mini","Target"),col=c("blue","darkgreen","black"),lty=c(1,1,2))
+```
+
+Check `converged` and `stop_reason` before comparing times. A smaller number of epochs does not necessarily imply a faster runtime. The small example is for explaining usage; use repeated, paired experiments for research conclusions.

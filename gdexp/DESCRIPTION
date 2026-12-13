@@ -1,0 +1,19 @@
+Package: gdexp
+Type: Package
+Title: Gradient Descent for Exponential Regression
+Version: 0.1.0
+Authors@R: c(
+    person("Jennifer", "Guo", role = "aut"),
+    person("Jieun", "Park", role = "aut"),
+    person("Duc", "Pham", 
+        email = "dpham38@student.gsu.edu",
+        role = c("aut","cre")))
+Description: Implements full-batch and mini-batch gradient descent for a
+    two-parameter exponential decay model with a user-supplied nonlinear
+    least-squares reference mean squared error. Reports optimization time,
+    convergence and parameter estimates for computational comparisons.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.0.0)
+Suggests: numDeriv, knitr, rmarkdown
+VignetteBuilder: knitr
